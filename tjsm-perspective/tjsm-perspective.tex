@@ -1,0 +1,543 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=.9in,bottom=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,tikz,hyperref}
+\definecolor{ink}{RGB}{29,65,88}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A logarithmic mean perspective averaging approach to tracial functional calculus}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Logarithmic mean perspective averaging in tracial functional calculus}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{.10em}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\halfplane}{\mathbb C_+}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{\vspace{-.65in}\textbf{A logarithmic mean perspective averaging approach\\ to tracial functional calculus}}
+\author{}\date{December 1, 2026}
+
+\begin{document}
+\maketitle\vspace{-.17in}
+\begin{abstract}
+Heinävaara’s tracial joint spectral measure recovers the radially averaged spectral law of every real linear combination of two self-adjoint operators. Our proof starts with the divided difference of the exponential. Its logarithmic mean perspective averages each transition between two spectral values along the chord joining them. The radial scale and chord parameter give the simplex integral of a weighted Bergman space. The resulting Fourier kernel is positive definite on each frequency line. To establish positivity across directions, we fix a line in the plane and integrate over Fourier slopes. When the transverse operator is invertible, this integral gives a Pick function whose representing measure locates the mass along the line. A harmonic mean computes its total mass from transitions between the positive and negative spectral subspaces. Reassembling the line profiles proves positive definiteness for Hermitian matrix pairs and, more generally, for bounded self-adjoint pairs in finite tracial von Neumann algebras.
+
+\end{abstract}
+
+\setcounter{section}{-1}
+\section{Provenance}
+
+In the summer of 2026, Thomas Sinclair asked whether Effros's perspective
+on left and right multiplication~\cite{Effros} could explain Otte
+Heinävaara's tracial joint spectral measure~\cite{Hei}. His hunch was
+that the chord average in the divided difference of the exponential might
+supply the smoothing needed to recover a positive planar measure by Radon
+inversion. In experiments with symmetrized words~\cite{Sinclair} and a
+two-color Fock space, he kept asking why positivity in Fock space should
+survive evaluating the words at the two matrices and taking the trace.
+
+Chen's work on transverse pencils~\cite{Chen} prompted Sinclair to
+revisit the perspective formula. For this draft he asked for a proof
+independent of Heinävaara's inversion argument, organized around the
+logarithmic and harmonic means. He suggested connecting the line
+reconstruction in Section~\ref{sec:plane} to the weighted Bergman kernel
+from the earlier experiments and using Simon's account of Löwner
+theory~\cite{Simon} to explain the classical background. ChatGPT
+developed most of the argument and wrote the successive drafts.
+
+\section{What a pencil can remember}\label{sec:start}
+A single self-adjoint matrix \(A\), viewed through the normalized trace, has a probability distribution. A commuting pair has one on the plane: put the trace of each joint eigenspace at its joint eigenvalue. For a general pair we can still turn the measuring axis. In direction \(u=(u_1,u_2)\) the instrument reads the spectrum of
+\[
+X_u=u_1A+u_2B .
+\]
+Could all those readings be projections of one probability measure? Take \(A=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)\) and \(B=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). The readings along both coordinate axes are \(\pm1\), so such a measure would live on the four corners of a square. Along the diagonal \(A+B\) the readings are \(\pm\sqrt2\). No corner projects there.
+
+What can the spectral resolution of one operator \(X\) tell us about its interaction with a second operator \(C\)? Perturb \(X\) by \(tC\). The first derivative of \(\tau(e^{X+tC})\) at zero sees only the diagonal of \(C\) in an eigenbasis of \(X\). In the second derivative \(C\) can carry a vector into a different eigenspace and back. Both endpoints are spectral values of \(X\). The squared amplitude of the transition records the action of \(C\), and the perspective function gives the coefficient with which to count it.
+
+Otte Heinävaara discovered a radial averaging that makes a positive planar measure possible \cite{Hei}. Place at each scale \(s\in(0,1)\) the weight \((1-s)\dd s/s\), and write
+\begin{equation}\label{eq:H}
+ \HH f(t)=\int_0^1\frac{1-s}{s}f(st)\dd s .
+\end{equation}
+For a commuting pair this amounts to replacing each joint eigenvalue \(p\) by mass along the segment from \(0\) to \(p\). In one dimension it sends \(t^k\) to \(t^k/[k(k+1)]\) for \(k\ge1\). The surprise is that the same averaging works for every pair.
+
+\begin{theorem}[Tracial joint spectral measure]\label{thm:tjsm}
+Let \(A,B\) be bounded self-adjoint elements of a finite von Neumann algebra \((\M,\tau)\) with a faithful normal tracial state. There is a unique positive Radon measure \(\mu\) on \(\R^2\setminus\{0\}\) such that
+\begin{equation}\label{eq:tjsm}
+ \int f(u\cdot p)\dd\mu(p)=\tau(\HH f(X_u)).
+\end{equation}
+Here \(u\in\R^2\), \(f\) is Borel, \(f(0)=0\), and \(\int_{-L}^L |f(t)|\,\dd t/|t|<\infty\) for every \(L>0\). The integral is absolutely convergent. The finite measure \(\widetilde\mu=|p|^2\mu\) has mass \(\tau(A^2+B^2)/6\).
+\end{theorem}
+
+Heinävaara proved the matrix theorem and gave an explicit density formula \cite{Hei}. Păunescu, Rădulescu and Thom constructed the measure for positive pairs in finite tracial algebras \cite{PRT}. Chen treated arbitrary self-adjoint pairs using a logarithmic potential and Brown measure \cite{Chen}. Our proof uses the left and right actions of a single pencil on its perturbation.
+
+Effros's perspective averages each transition over the chord between its two spectral values. The radial scale tells us how far out to go and the chord parameter tells us how to divide that scale between the two endpoints. In these endpoint coordinates the normalized weight is the radial measure of a weighted Bergman space on the ball in \(\C^2\). This gives the Fourier kernel \(K_+\) of Section~\ref{sec:chords} directly from the pencil. Its restrictions to frequency lines are transforms of positive measures. Does it give a positive quadratic form for frequencies on \emph{different} lines? The opening example explains why this question needs its own answer.
+
+Fix a line instead in the \emph{physical} plane. The chords of the transverse pencil that cross zero predict how much mass the line profile carries. Section~\ref{sec:line} identifies this amount with a harmonic mean. To locate the mass along the line, Section~\ref{sec:pick} integrates the chords from all Fourier slopes and recognizes the answer as the Cauchy transform of a positive measure. Section~\ref{sec:plane} tests these measures against the same planar function. Its final identity~\eqref{eq:gram} expresses the quadratic form of \(K_+\) as an integral of squares. Matrices with normalized trace suffice for a first reading.
+
+\section{Why the derivative of a matrix function is a chord}\label{sec:chords}
+Let \(X=\sum_i\lambda_i E_i\) and perturb it by \(tC\), with \(C=C^*\). Differentiating a monomial inserts \(C\) in every possible position. Its \(ij\) block is therefore \(E_iCE_j\) times the geometric sum for its two values \(\lambda_i,\lambda_j\). By linearity one obtains the divided-difference formula
+\begin{equation}\label{eq:dd}
+ Df(X)[C]=\sum_{i,j}f^{[1]}(\lambda_i,\lambda_j)E_iCE_j,\qquad
+ f^{[1]}(a,b)=\int_0^1 f'((1-q)a+qb)\dd q .
+\end{equation}
+The diagonal value is \(f'(a)\). The power series proves the same formula for the exponential; the Cauchy integral proves it for functions holomorphic near the spectrum. This is the elementary case of the Daleckiĭ--Kreĭn differentiation formula \cite{DK}. The integral is the first-order case of the Hermite--Genocchi formula; de Boor gives the higher-order history and formulas \cite{deBoor}.
+
+Löwner's 1934 theorem brought these two-point coefficients to the center of matrix analysis \cite{Loewner}. For a matrix-monotone function the matrices of its divided differences are positive, as one sees by applying the derivative in \eqref{eq:dd} to the rank-one matrix of ones. The full theorem connects monotonicity in all matrix sizes with holomorphic maps of the upper half-plane to itself. Simon's treatment of Löwner matrices, especially Chapter~5, is a useful guide to this passage from scalar interpolation to operator inequalities \cite{Simon}. We will use both subjects of Löwner's theorem. The exponential enters here through its divided difference. The Pick function that represents mass along a physical line will be constructed in Section~\ref{sec:pick}.
+
+Equip \(L^2(\M,\tau)\) with \(\ip{C}{D}=\tau(C^*D)\). Write \(L_XD=XD\), \(R_XD=DX\). The two are commuting self-adjoint operators. Their joint spectral measure in the vector \(C\) is the positive measure
+\begin{equation}\label{eq:gamma}
+ \Gamma_{X,C}(S\times T)=\tau(E_X(S)C E_X(T)C)=\norm{E_X(S)C E_X(T)}_2^2 .
+\end{equation}
+Thus an ordered pair of spectral values carries the squared amplitude of a transition induced by \(C\). In matrices this is just \(\norm{E_i C E_j}_2^2\). Push the measure \(\Gamma_{X,C}\dd q\) forward under \((a,b,q)\mapsto(1-q)a+qb\). Denote this finite positive line measure by \(\gamma_{X,C}\); a diagonal pair gives an atom at its common endpoint.
+
+\subsection*{Why the exponential gives a perspective}
+On the block \(E_iCE_j\), left multiplication by \(X\) reads \(a=\lambda_i\) and right multiplication reads \(b=\lambda_j\). For \(f(x)=e^{wx}\) the block coefficient in \eqref{eq:dd}, divided by \(w\), is
+\begin{equation}\label{eq:endpoint}
+ \frac{e^{wa}-e^{wb}}{w(a-b)}
+ =e^{wb}\,\frac{e^{w(a-b)}-1}{w(a-b)}
+ =\int_0^1e^{w((1-q)a+qb)}\dd q .
+\end{equation}
+Coincident endpoints and \(w=0\) are understood by continuity. For real \(w\), put \(x=e^{wa}\) and \(y=e^{wb}\). Translating both spectral endpoints scales \(x\), \(y\), and the coefficient by the same factor. Thus its value at \((x,y)\) is \(y\) times its value at \((x/y,1)\). Expressing the middle term of \eqref{eq:endpoint} this way gives the logarithmic mean \(\mathsf L\),
+\[
+  \mathsf L(x,y)=y\,\ell(x/y),\qquad
+  \ell(t)=\int_0^1 t^q\dd q=\frac{t-1}{\log t}\quad(t\ne 1),\qquad \ell(1)=1 .
+\]
+The passage from \(\ell(t)\) to \(y\,\ell(x/y)\) is called taking its \emph{perspective}. For commuting positive invertible operators \(U,V\), the same formula gives \(\mathsf L(U,V)=V\ell(UV^{-1})\). Effros applied perspectives to commuting left and right multiplication operators in his treatment of quantum inequalities \cite{Effros}. Here, with \(\rho=e^{wX}\), the ratio \(L_\rho R_\rho^{-1}\) acts on the \(ij\) block by \(x/y\), and \(R_\rho\) restores the factor \(y\). A single operator \(\mathsf L(L_\rho,R_\rho)\) therefore gives every block its logarithmic-mean coefficient. Homogeneous functional calculus for positive forms goes back to Pusz and Woronowicz \cite{PW}. Both the logarithmic and harmonic means belong to the Kubo--Ando theory \cite{KA}. Simon treats these means and Effros's use of perspectives in Chapters~36, 37 and 39 \cite{Simon}.
+
+To use the perspective at a Fourier frequency, write the coefficient in its chord form. Pairing with \(C\) and using the spectral measure from \eqref{eq:gamma} gives, for every complex \(w\),
+\begin{equation}\label{eq:persp}
+  \int_\R e^{wt}\dd\gamma_{X,C}(t)
+   =\int_0^1\tau\!\left(e^{(1-q)wX}C e^{qwX}C\right)\dd q .
+\end{equation}
+For real \(w\) this is \(\ip C{\mathsf L(L_\rho,R_\rho)C}\). The chord integral supplies its entire continuation in \(w\).
+
+For example, take \(X=\operatorname{diag}(a,b)\) with \(a<b\) and normalized trace. For \(C=\Id\), the two diagonal blocks put half the mass at each endpoint. For \(C=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\), each nonzero block joins \(a\) to \(b\), so the entire mass is uniform on \([a,b]\). Both perturbations have squared norm one. Their different interaction with the spectral subspaces accounts for the different measures.
+
+The reciprocal identity will be useful for recognizing the harmonic mean. Applying the chord rule to the logarithm gives
+\[
+ \mathsf L(x,y)^{-1}=(\log)^{[1]}(x,y)
+ =\int_0^1(x^{-1}\mathbin{!_q}y^{-1})\dd q,\qquad
+ P\mathbin{!_q}Q=((1-q)P^{-1}+qQ^{-1})^{-1}.
+\]
+Here the reciprocal is averaged over a whole chord. In Section~\ref{sec:line} we will evaluate a chord's density at a specified crossing; there a single reciprocal will remain.
+
+\subsection*{The Bergman simplex in the perspective formula}
+Use the Fourier convention \(\widehat\nu(\xi)=\int e^{i\xi\cdot p}\dd\nu(p)\). If the desired measure exists, weighting it by \((n\cdot p)^2\), for a unit vector \(n\), differentiates its transform twice in direction \(n\), with a minus sign. The two derivatives insert \(H=X_n\) twice and supply \(s^2\) at radial scale \(s\). Multiplying by Heinävaara's weight \((1-s)/s\) gives the candidate marked distribution \(M_n\) with bounded Fourier transform
+\begin{equation}\label{eq:marked}
+ \widehat M_n(\xi)=\int_0^1 s(1-s)\int_\R e^{ist}\dd\gamma_{X_\xi,H}(t)\dd s .
+\end{equation}
+
+How much of the scale \(s\) does each endpoint see? In \eqref{eq:persp} the left action sees \(a=s(1-q)\), the right action sees \(b=sq\), and \(c=1-s\) is the unused scale. The pair \((a,b)\) runs over
+\(\Delta=\{a,b\geq0:\ a+b\leq1\}\), with \(c=1-a-b\). The Jacobian is \(s\), so \(s(1-s)\dd s\dd q=c\dd a\dd b\). The commuting left and right exponentials act on \(H\) by multiplication on its two sides. Cyclicity now gives
+\begin{equation}\label{eq:simplex}
+ \widehat M_n(\xi)
+   =\int_\Delta c\,\tau\!\left(e^{iaX_\xi}H e^{ibX_\xi}H\right)\dd a\dd b .
+\end{equation}
+This simplex has a classical Hilbert space interpretation. Let \(A^2_1(\mathbb B_2)\) be the holomorphic functions on the unit ball of \(\C^2\) square-integrable for the probability measure
+\[
+   \frac{6}{\pi^2}(1-|z_1|^2-|z_2|^2)\dd V(z),
+\]
+where \(V\) is ordinary four-dimensional volume \cite[Ch.~2]{Zhu}. Writing \(z_j=\sqrt{a_j}\,e^{i\phi_j}\) and integrating out the two phases sends this measure to \(6c\dd a\dd b\) under \((a_1,a_2)=(a,b)\). Thus \eqref{eq:simplex} is one sixth of the Bergman average. In its exponential expansion the \((k,\ell)\) term \(\tau(X_\xi^k H X_\xi^\ell H)\) carries the scalar \(i^{k+\ell}/(k+\ell+3)!\), since
+\(\int_\Delta a^k b^\ell c\dd a\dd b=k!\ell!/(k+\ell+3)!\).
+All placements with the same total degree receive the same coefficient.
+
+Write \(C_1=A,\ C_2=B\). Summing the two coordinate marks gives the Fourier kernel \(K_+\) studied through Weyl symmetrization in~\cite{Sinclair}. Explicitly,
+\begin{equation}\label{eq:Kplus}
+ K_+(\xi):=\widehat M_{e_1}(\xi)+\widehat M_{e_2}(\xi)
+  =\sum_{j=1}^2\int_\Delta c\,
+      \tau\!\left(e^{iaX_\xi}C_j e^{ibX_\xi}C_j\right)\dd a\dd b .
+\end{equation}
+At \(\xi=0\) this gives \(\tau(A^2+B^2)/6\), the proposed total quadratic mass. Positive definiteness asks for the sign of \(\sum_{j,k}\overline{\alpha_j}\alpha_k K_+(\xi_k-\xi_j)\) for arbitrary frequencies. Each difference can select a different eigenbasis of the pencil, and the positive weight \(c\dd a\dd b\) alone gives no comparison between those bases.
+
+\subsection*{What the directional data determine}
+The marks do have a common primitive. Define a real tempered distribution \(D\) by
+\begin{equation}\label{eq:formal}
+ \widehat D(\xi)=\int_0^1\frac{1-s}{s}\,\tau(e^{isX_\xi}-\Id)\dd s .
+\end{equation}
+The bound \(\norm{e^{isX_\xi}-\Id}\leq\min(2,s\norm{X_\xi})\) gives polynomial growth. By cyclicity the first derivative of the trace exponential in direction \(n\) is \(is\tau(He^{isX_\xi})\). The second uses \eqref{eq:dd}. Consequently \(\widehat M_n=-\partial_n^2\widehat D\), so
+\[
+   M_n=(n\cdot p)^2D,\qquad K_+=\widehat{|p|^2D}.
+\]
+Both identities hold before any positivity has been established.
+
+On a single frequency line \(\xi=uv\), \eqref{eq:marked} is the transform in \(u\) of a positive measure. Dilate the coordinate of \(\gamma_{X_v,H}\) by \(s\), then average with \(s(1-s)\dd s\). This gives mass \(\tau(H^2)/6\). Turning \(v\) changes the joint spectral resolution of \(L_{X_v},R_{X_v}\). The common primitive makes the resulting data compatible as distributions. To prove positivity we must show that \(|p|^2D\) takes a nonnegative value on every nonnegative planar test, and account for its value at the origin. We begin with a transverse projection, where a single chord already reveals the total mass of a line profile.
+
+\section{The chords that cross zero}\label{sec:line}
+Fix a unit vector \(n\) along a physical line and let \(m\) be perpendicular to it. Write \(H=X_n\), \(K=X_m\), and assume \(0\notin\spec K\). Suppose for a moment that \(M_n\) had a smooth density \(g(r,y)\) in the coordinates \(rn+ym\). Its projection onto \(m\) would have density \(\int_\R g(r,y)\dd r\); at \(y=0\) this is the integral along the chosen line. On that line the weight \((n\cdot p)^2\) equals the full quadratic weight \(|p|^2\). Thus the transverse projection already suggests a way to compute the integral of the desired profile. We can calculate the projection from \(\gamma_{K,H}\) before knowing whether a planar density exists.
+
+A chord joining \(a>0\) to \(-b<0\) distributes unit mass uniformly over an interval of length \(a+b\). Its density at zero is \(1/(a+b)\). Dilation by \(s\) divides the density by \(s\), leaving \(\int_0^1(1-s)\dd s=1/2\) from the radial weight. Both orders of the endpoints occur with the same transition weight. Thus the density of the transverse projection at zero is
+\begin{equation}\label{eq:cross}
+ \int_{k>0,\;\ell<0}\frac{\dd\Gamma_{K,H}(k,\ell)}{k+|\ell|}.
+\end{equation}
+For precision this density has a continuous limit at zero. On an opposite-sign chord the density after radial integration is bounded by \(1/[2(k+|\ell|)]\) and converges to that value. On a same-sign chord every undilated coordinate \(c\) satisfies \(|c|\ge\delta=\norm{K^{-1}}^{-1}\); the pushforward of \(s(1-s)\dd s\) by \(s\mapsto sc\) has density bounded by \(|y|/\delta^2\) near \(y=0\). These bounds also cover diagonal atoms.
+
+Write \(p_\pm=1_{\R_\pm}(K)\), \(S=Kp_+\), \(T=-Kp_-\), and \(h=p_+Hp_-\). On \(p_+L^2(\M)p_-\), \(S\) acts on the left and \(T\) on the right. Joint spectral calculus gives the following three readings of \eqref{eq:cross}:
+\begin{equation}\label{eq:three}
+ \ip h{(L_S+R_T)^{-1}h}
+ =\frac12\ip h{(L_S^{-1}\mathbin{!}R_T^{-1})h}
+ =\frac14\left.\frac{\dd^2}{\dd u^2}\tau|K+uH|\right|_{u=0}.
+\end{equation}
+Here \(P\mathbin{!}Q=2(P^{-1}+Q^{-1})^{-1}\) is the normalized harmonic mean. Its half is Anderson and Duffin's parallel sum \cite{AD}. The two inputs in \eqref{eq:three} are \emph{inverse} multiplication operators. If one sign projection vanishes, the corner is zero and so are all three quantities. In the two-level case \(K=\mathrm{diag}(a,-b)\), \(H_{12}=c\), normalized trace gives \(|c|^2/[2(a+b)]\). A perturbation within either level contributes zero, since only the off-diagonal entry enters the second derivative at the origin.
+
+To see the last equality, differentiate \(\tau|K+uH|\) once. The result is \(\tau(\sgn(K+uH)H)\), by the spectral gap and the traced differentiation formula. The derivative of the sign has zero diagonal blocks by \(\sgn(K+uH)^2=\Id\). Differentiate its commutation with \(K+uH\); the \(+-\) block \(Y\) solves
+\[
+ SY+YT=2h,\qquad Y=2(L_S+R_T)^{-1}h.
+\]
+The two off-diagonal blocks contribute equally to the trace against \(H\). This proves \eqref{eq:three}. The reciprocal \(1/(a+b)\) measures both the density of a chord and the rotation of two spectral subspaces separated by a gap \(a+b\).
+
+There is a simple test of how much information \eqref{eq:three} keeps. Replacing \(H\) by \(H+c\Id\) leaves \(p_+Hp_-\), hence the whole expression, unchanged. Yet a scalar shift of the longitudinal operator changes where one should look for its spectral values along the line. To detect that position one needs a function of the observation coordinate \(r\). The harmonic mean has given its total mass.
+
+\section{A Pick function for the distribution along a line}\label{sec:pick}
+Fix a position \(rn\) on the line. A Fourier variable can be written \(\xi=u(n+vm)\), with Jacobian \(|u|\). The phase \(\xi\cdot(rn)=ur\) is independent of \(v\), while the operator in \eqref{eq:marked} varies through \(X=H+vK\). Thus reconstruction at \(rn\) asks us to integrate over all slopes \(v\) at the \emph{same} observation coordinate \(r\) (Figure~\ref{fig:frames}). This is where the perspective meets ordinary Fourier inversion.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.72cm,>=stealth,font=\small]
+  \begin{scope}
+    \draw[->,gray] (-.55,0)--(3.55,0) node[right,black] {\(n\)};
+    \draw[->,gray] (0,-.45)--(0,2.1) node[above,black] {\(m\)};
+    \draw[very thick,ink,->] (0,0)--(2.45,0);
+    \fill[ink] (2.45,0) circle (1.6pt);
+    \node[above,ink] at (2.45,.05) {\(p=rn\)};
+    \node[below left] at (0,0) {\(0\)};
+    \node at (1.45,-1.05) {Observation point};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \draw[->,gray] (-.55,0)--(3.55,0) node[right,black] {\(n\)};
+    \draw[->,gray] (0,-.45)--(0,2.1) node[above,black] {\(m\)};
+    \draw[dashed,gray] (2.2,0)--(2.2,1.45)--(0,1.45);
+    \draw[very thick,ink,->] (0,0)--(2.2,1.45);
+    \node[above right,ink] at (2.13,1.43) {\(\xi\)};
+    \node[below] at (2.2,0) {\(u\)};
+    \node[left] at (0,1.45) {\(uv\)};
+    \node at (1.45,-1.05) {Fourier variable};
+  \end{scope}
+\end{tikzpicture}
+\caption{At \(p=rn\), the Fourier phase is \(ur\) for every slope \(v\). The operator sampled at that slope is \(H+vK\). Its spectral chords enter with the Jacobian \(|u|\).}
+\label{fig:frames}
+\end{figure}
+
+To see what the factor \(|u|\) does to a chord, put \(z=r+i\eta\) with \(\eta>0\). The two frequency halves give conjugate contributions to Fourier inversion. On the positive half-axis, \(\int_0^\infty u e^{iu(z-c)}\dd u=-(z-c)^{-2}\). If the spectral endpoints of \(X=H+vK\) are \(a,b\), averaging along their chord gives
+\[
+ \int_0^1\frac{\dd q}{[z-s((1-q)a+qb)]^2}
+       =\frac1{(z-sa)(z-sb)} .
+\]
+The left and right actions of \(X\) read the two factors at the endpoints. Thus for \(R=(z-sX)^{-1}\) the chord integral \eqref{eq:persp} gives
+\begin{equation}\label{eq:lap}
+ -\int_0^\infty u e^{iuz}
+       \left(\int_\R e^{-isut}\dd\gamma_{X,H}(t)\right)\dd u
+       =\tau(RHRH).
+\end{equation}
+Both sides of \(H\) see the same complex parameter because they came from one Fourier phase. Even for a chord reduced to a single point \(c\) after scaling, the real kernel in this inversion takes both signs:
+\[
+ -\Rea(r+i\eta-c)^{-2}
+ =\frac{\eta^2-(r-c)^2}{((r-c)^2+\eta^2)^2}.
+\]
+
+A positive spectral weight at that point therefore gives a negative contribution whenever \(|r-c|>\eta\). This is the obstruction to reading planar positivity off the individual chord weights.
+
+Now include the radial weight \(s(1-s)\) from \eqref{eq:marked} and change variables from \(v\) to \(t=sv\). At constant height \(\eta\), the analytic function suggested by inversion is
+\begin{equation}\label{eq:res}
+ G(z)=-\frac i\pi\int_\R\int_0^1(1-s)\tau(RHRH)\dd s\dd t,
+ \qquad R=(z-sH-tK)^{-1}.
+\end{equation}
+For fixed \(z\in\halfplane\) the resolvent is bounded on compact \(t\)-intervals and \(O(1/|t|)\) on the tails, uniformly in \(s\), since \(K\) is invertible. The quantity to be reconstructed is the boundary value of \(\Ima G/(2\pi)\); Section~\ref{sec:plane} justifies the Fourier cutoff and the normalization. Our task here is to show that \(G\) has nonnegative imaginary part. The resolvent product itself offers no such sign.
+
+\subsection*{Finding a primitive for the slope integral}
+The two occurrences of \(H\) and the factor \(1-s\) suggest Taylor's formula with integral remainder. We seek a function \(F_s(z)\) whose second derivative in \(s\) is the slope integral in \eqref{eq:res}, and whose values in the upper half-plane control the sign. The earlier curvature calculation suggests where to look: twice differentiating an absolute value already produced exactly the total mass.
+
+For \(x>\norm H\) the slopes at which \(x-sH-tK\) becomes singular have an ordinary self-adjoint spectral description. Factoring out \((x-sH)^{1/2}\) shows that these \(t\)'s form the spectrum of
+\[
+ T_s(x)=(x-sH)^{1/2}K^{-1}(x-sH)^{1/2}.
+\]
+Their signed tracial sum \(\tau(T_s(x))=\tau((x-sH)K^{-1})\) is affine in \(s\) and has zero second derivative. Taking their magnitudes gives the trace norm \(\tau|T_s(x)|\). Its continuation into \(\halfplane\) is the candidate we need. The continuation uses the principal square root. Its Stieltjes integral, differentiated twice, will recover \eqref{eq:res}.
+
+A holomorphic function on \(\halfplane\) with nonnegative imaginary part is called a \emph{Pick function}. The Herglotz representation writes it as a real constant, a term \(\beta z\) with \(\beta\ge0\), and the integral of \((x-z)^{-1}-x/(1+x^2)\) against a positive measure. The coefficient is \(\beta=\lim_{y\to\infty}\Ima F(iy)/y\). If \(F(iy)=O(1/y)\), then \(y\Ima F(iy)\) bounds the increasing integrals of \(y^2/(x^2+y^2)\), so the measure is finite; \(F(iy)\to0\) fixes the constant. What remains is the Cauchy transform \(\int(x-z)^{-1}\dd\sigma(x)\). Simon gives the Herglotz representation in Chapter~3 of~\cite{Simon}. The canonical representation and the finite-measure criterion appear together in Schmüdgen~\cite[Appendix~F, Theorems~F.1 and~F.4]{Schmuedgen}. Epstein's use of Herglotz functions to prove trace inequalities provides a classical precedent \cite{Epstein}.
+
+\begin{lemma}[The square root and its slope]\label{lem:pick}
+For \(0\leq s\leq1\), let \(D_s(z)=(z-sH)K^{-1}\) and take the principal square root in
+\begin{equation}\label{eq:F}
+ F_s(z)=i\,\tau\sqrt{-D_s(z)^2}\qquad(z\in\halfplane).
+\end{equation}
+Each \(F_s\) is a Pick function with Herglotz slope \(\tau(|K|^{-1})\). At \(s=0\),
+\[
+ F_0(z)=z\,\tau(|K|^{-1}),\qquad
+ \left.\partial_s F_s(z)\right|_{s=0}=-\tau(H|K|^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+For every real \(t\), \(D_s(z)-t=(z-sH-tK)K^{-1}\) is invertible because \(sH+tK\) is self-adjoint and \(\Ima z>0\). The spectrum of \(D_s(z)\) therefore misses the real axis. By spectral mapping the spectrum of \(-D_s(z)^2\) misses \((-\infty,0]\). The principal root \(B=\sqrt{-D_s(z)^2}\) therefore depends holomorphically on \(z\) and has spectrum in the open right half-plane.
+
+In matrices \(\Rea\tau(B)>0\) follows by summing the eigenvalues. In a finite tracial algebra the same fact has a short proof. The semigroup \(e^{-uB}\) decays exponentially in norm by holomorphic functional calculus. Thus \(P=\int_0^\infty e^{-uB^*}e^{-uB}\dd u\) is positive invertible (the integrand stays near \(\Id\) near zero), and \(B^*P+PB=\Id\). Multiply by \(P^{-1}\) and take the trace to obtain \(2\Rea\tau(B)=\tau(P^{-1})>0\).
+
+As \(y\to\infty\), \(-D_s(iy)^2/y^2\to K^{-2}\) in norm. Continuity of the principal root gives the stated slope. For the two Taylor coefficients, observe that \(i\sqrt{-w^2}\) equals \(w\) in the upper half-plane and \(-w\) in the lower. At \(s=0\), \(D_0(z)=zK^{-1}\), so these two branches select the positive and negative spectral subspaces of \(K\), respectively. This gives \(F_0(z)=z\,\tau(|K|^{-1})\). The branch derivatives on those subspaces are \(+1\) and \(-1\). Under a trace the derivative of a holomorphic matrix or operator function is \(\partial_s\tau g(D_s)=\tau(g'(D_s)D'_s)\), by the Cauchy integral formula and cyclicity. Since \(D'_s=-HK^{-1}\), we obtain
+\[
+ \left.\partial_s F_s(z)\right|_{s=0}
+ =-\tau\!\left(\sgn(K)HK^{-1}\right)=-\tau(H|K|^{-1}).
+\]
+
+\end{proof}
+
+To verify the exterior boundary value used to choose \(F_s\), take \(x>\norm H\). Then \(D_s(x)\) is similar to the invertible self-adjoint operator \(T_s(x)\). For \(z=x+i\eta\), a spectral value \(w\) of \(D_s(z)\) cannot be real. For this fixed \(x\), its real and imaginary parts have the same sign: if \(z-sH-wK\) is singular, its numerical range contains zero in its closure. Unit vectors giving zero in the limit yield \(\eta=(\Ima w)k\) and \(x-s h_0=(\Rea w)k\) for real limits \(k=\langle K\xi,\xi\rangle\), \(h_0=\langle H\xi,\xi\rangle\). Thus on the two separated spectral components \(i\sqrt{-w^2}\) equals \(w\) and \(-w\), respectively. Taking \(\eta\downarrow0\) in the functional calculus gives the trace norm above. This identifies the real trace norm whose analytic continuation occurs in \eqref{eq:F}.
+
+\begin{proposition}[Positivity after integration over slopes]\label{prop:cauchy}
+The function \(G\) in \eqref{eq:res} is the second-order Taylor remainder of \(s\mapsto F_s\) between \(s=0\) and \(s=1\). There is a finite positive measure \(\sigma_{H,K}\) on \(\R\) such that
+\begin{equation}\label{eq:G}
+ G(z)=F_1(z)-z\,\tau(|K|^{-1})+\tau(H|K|^{-1})
+     =\int_\R\frac{\dd\sigma_{H,K}(x)}{x-z}.
+\end{equation}
+Its mass is \(2\ip h{(L_S+R_T)^{-1}h}\).
+\end{proposition}
+
+\begin{proof}
+The elementary Stieltjes formula \(\sqrt w=\pi^{-1}\int_\R w/(w+t^2)\dd t\) holds for \(w>0\), hence on the slit plane by analytic continuation. Apply it to \(-D_s^2\). Partial fractions and symmetry of the finite cutoff give
+\[
+ F_s(z)=\frac i\pi\lim_{N\to\infty}\int_{-N}^N
+          \tau\big[D_s(D_s-t)^{-1}\big]\dd t .
+\]
+Write \(Q=(D_s-t)^{-1}\), \(V=\partial_sD_s=-HK^{-1}\). Since \(D_sQ=\Id+tQ\), cyclicity gives
+\[
+ \partial_s^2\tau(D_sQ)=2t\tau(QVQVQ)
+                  =t\,\partial_t\tau(QVQV).
+\]
+The symmetrized integrand and its first two \(s\)-derivatives are \(O((1+t^2)^{-1})\) locally uniformly in \(z\); this follows by expanding the two resolvents at \(t=\pm\infty\). Integration by parts removes the factor \(t\), with boundary \(t\tau(QVQV)=O(1/|t|)\). As \(Q=K R\), the trace of \(QVQV\) is \(\tau(RHRH)\). Taylor's formula integrates this second derivative against \(1-s\). Its remainder is precisely \(G\) in \eqref{eq:res}.
+
+The sign follows from what Taylor's formula has subtracted. The zeroth-order term \(F_0=z\,\tau(|K|^{-1})\) is exactly the linear Herglotz term of \(F_1\). The first-order term \(-\tau(H|K|^{-1})\) is real. The remainder therefore retains the imaginary part of the positive-measure term in the Herglotz representation. At \(z=iy\) substitute \(t=yu\) in \eqref{eq:res}. For \(y\ge1\), \(\|(i-sH/y-uK)^{-1}\|\le1\), and for large \(|u|\) it is \(O(1/|u|)\) uniformly in \(s,y\), using the gap of \(K\). Hence \(G(iy)=O(1/y)\). The Herglotz representation gives \eqref{eq:G}.
+
+The same bound permits dominated convergence in \(y\Ima G(iy)\). The \(s\)-integral gives \(1/2\). The joint spectral measure \(\Gamma_{K,H}\) reduces the remaining integral to
+\[
+ \int_\R\frac{\dd u}{(i-uk)(i-u\ell)}
+ =\begin{cases}0& k\ell>0,\\ -2\pi/(|k|+|\ell|)&k\ell<0.\end{cases}
+\]
+Closing the contour, equal-sign poles give zero (also for a double pole), and opposite-sign poles give the indicated residue. The two orders of a crossing give the same integral. With the factor \(-1/(2\pi)\) this gives the asserted mass.
+\end{proof}
+
+The longitudinal shift from Section~\ref{sec:line} now distinguishes a mass from its location. Replacing \(H\) by \(H+c\Id\) replaces the right side of \eqref{eq:G} by \(G_{H,K}(z-c)\), where the subscripts indicate the pair used to form \(G\). Thus the entire profile translates by \(c\). Its mass stays fixed, exactly as the off-diagonal formula predicted.
+
+We can also read the radial averaging backward. A scale density \(a(s)\dd s\) in \eqref{eq:H} contributes \(s^2a(s)\dd s\) after two derivatives of the trace exponential. In \eqref{eq:res}, Taylor's remainder supplies \(1-s\), and returning to the Fourier slope \(v\) supplies the Jacobian \(\dd t=s\dd v\). On the same spectral chord these two calculations agree when \(s^2a(s)=s(1-s)\). In this way the proof recovers Heinävaara's weight \(a(s)=(1-s)/s\) from the operation that gives the slope integral its sign.
+
+\section{Putting the lines together}\label{sec:plane}
+The distinction between a Fourier direction and a physical line now accounts for two different cutoffs. At \(rn\), a constant height \(d=\epsilon\) damps the frequency \(u\) along the observing line and gives the Poisson integral of \(\sigma_{H,K}\). Fourier inversion of the planar distribution uses the length of the full frequency \(\xi=u(n+vm)\). It damps by \(e^{-\epsilon|u|\sqrt{1+v^2}}\). To compare them, first integrate the observation coordinate \(r\) against a smooth test. The two spectral endpoints then enter through exactly the divided difference used in Section~\ref{sec:chords}.
+
+\begin{lemma}[A tested spectral chord]\label{lem:tested}
+Let \(g\in C_c^\infty(\R)\) and \(C_g(w)=\int_\R g(r)/(r-w)\dd r\) for \(\Ima w<0\). For real \(a,b\) and \(d>0\),
+\begin{equation}\label{eq:tested}
+ \int_\R\frac{g(r)\dd r}{(r+id-a)(r+id-b)}
+ =\int_0^1 C_g'\!\left((1-q)a+qb-id\right)\dd q .
+\end{equation}
+The integral has a limit as \(d\downarrow0\), including when \(a=b\). Its absolute value is bounded, uniformly in \(a,b,d\), by
+\(2\|g''\|_\infty+\pi\|g'\|_\infty+\|g'\|_1\).
+\end{lemma}
+\begin{proof}
+For \(a\ne b\), partial fractions give the divided difference of \(C_g\) at \(a-id,b-id\). The fundamental theorem of calculus gives \eqref{eq:tested}. At \(a=b\) differentiation under the integral gives the same formula.
+
+Integration by parts gives \(C_g'=C_{g'}\). Put \(h=g'\) and set \(u=r-x\) in \(C_h(x-id)\). On \(|u|\leq1\), subtract \(h(x)\) from \(h(x+u)\). The resulting integrand is bounded by \(\|h'\|_\infty\), and the term put back is
+\[
+ h(x)\int_{-1}^{1}\frac{\dd u}{u+id}
+    =-2i\,h(x)\arctan(1/d).
+\]
+On \(|u|>1\) the absolute integral is at most \(\|h\|_1\). These estimates give the asserted bound. Dominated convergence on the two pieces gives the boundary value of \(C_g'\) at every \(x\), and a final application in \(q\) gives the limit in \eqref{eq:tested}.
+\end{proof}
+
+First suppose that \(X_m\) is invertible for every unit vector \(m\). Compactness gives a uniform bound on \(\|X_m^{-1}\|\). Write \(n_\theta=(\cos\theta,\sin\theta)\), \(m_\theta=(-\sin\theta,\cos\theta)\). In a formula with a fixed angle let \(H=X_{n_\theta}\), \(K=X_{m_\theta}\), and \(\sigma_\theta=\sigma_{H,K}\).
+
+\begin{theorem}[Radial disintegration]\label{thm:polar}
+For every smooth compactly supported \(\psi\) on the punctured plane,
+\begin{equation}\label{eq:polar}
+ \langle |p|^2D,\psi\rangle
+  =\frac12\int_0^{2\pi}\int_{(0,\infty)}
+      r\,\psi(rn_\theta)\dd\sigma_\theta(r)\dd\theta .
+\end{equation}
+In particular \(D\) is positive off the origin.
+\end{theorem}
+\begin{proof}
+\emph{Fourier inversion with a radial cutoff.} It suffices first to take \(\psi\) real.
+Multiply \(\widehat M_n(\xi)\) by \(e^{-\epsilon|\xi|}\), and call the ordinary inverse transform \(M_n^\epsilon\). It converges to \(M_n\) in tempered distributions since \(\widehat M_n\) is bounded. To evaluate at \(rn\), write \(\xi=u(n+vm)\), with \(u,v\in\R\). The Jacobian is \(|u|\). The negative frequencies conjugate the positive ones. Inserting \eqref{eq:marked}, evaluating the integral in \(u>0\) by \eqref{eq:lap}, and putting \(t=sv\) gives
+\begin{equation}\label{eq:inv}
+ M_n^\epsilon(rn)=-\frac1{2\pi^2}\Rea\int_\R\int_0^1(1-s)
+     \tau(R_d H R_d H)\dd s\dd t,\qquad
+ R_d=(r+id-sH-tK)^{-1},
+\end{equation}
+where \(d=\epsilon\sqrt{1+(t/s)^2}\) for \(s>0\). Indeed the initial factor is \(2/(2\pi)^2\) and \(\int_0^\infty u e^{iu(z-c)}\dd u=-(z-c)^{-2}\). Before the \(u\)-integration, Fubini follows from the integrable planar cutoff and the bound \(\big|\int e^{-isut}\dd\gamma_{X,H}(t)\big|\leq\tau(H^2)\), the total chord mass. This is the usual Fourier change of variables behind filtered backprojection \cite[Ch.~6]{EpsteinCT}.
+
+\emph{Testing on the observing line.}
+Set \(g_\theta(r)=r\psi(rn_\theta)\) for \(r>0\) and extend it by zero for \(r\leq0\). Since \(\psi\) has compact support off the origin, these tests have common compact support in \((0,\infty)\) and uniform bounds in Lemma~\ref{lem:tested}. For \(W=sH+tK\), the joint spectral measure \(\Gamma_{W,H}\) expresses the tested trace in \eqref{eq:inv} as the integral of \eqref{eq:tested} over \(a,b\in\spec W\). Its spectral weight has total mass \(\tau(H^2)\). For each \(s>0\) and finite \(t\), both \(d=\epsilon\) and \(d=\epsilon\sqrt{1+(t/s)^2}\) tend to zero. Lemma~\ref{lem:tested} gives the same limit at the two heights, even for a diagonal atom \(a=b\). Its uniform bound permits integration over the spectral variables and over \(s,\theta\) and bounded \(t\)-intervals.
+
+For large \(|t|\) we use the two endpoints in the left side of \eqref{eq:tested}. Put \(\delta=(\sup_\theta\|K^{-1}\|)^{-1}>0\), let \(L\) bound \(|r|\) on the common support and let \(M=\sup_\theta\|H\|\). Every spectral value of \(W\) has magnitude at least \(\delta|t|-M\), by self-adjoint spectral stability. Thus if \(\delta|t|\geq 2(L+M)\) and \(t\ne0\), each denominator has modulus at least \(\delta|t|/2\), at either height. The absolute value of the tested trace is bounded by \(4\|g_\theta\|_1\tau(H^2)/(\delta^2t^2)\). This integrable majorant also covers a long chord crossing the support of the test, since both its endpoints are far away. The two height limits therefore agree after integration in all the parameters.
+
+\emph{Returning to the plane.}
+To see what the left side converges to, write \(M_n=\sum_{ij}n_i n_j\,p_i p_jD\). Each Cartesian coefficient has bounded Fourier transform by polarization of \eqref{eq:marked}. The same radial multiplier regularizes every coefficient. Testing after setting \(n=p/|p|\) is legitimate because the factors \(p_i p_j/|p|^2\) are smooth on the support of \(\psi\). The sum tends to \(\langle |p|^2D,\psi\rangle\); here \(\sum_{ij}p_i^2p_j^2/|p|^2=|p|^2\). In polar coordinates the Jacobian is the \(r\) in \(g_\theta\).
+
+At constant height the right side of \eqref{eq:inv} is \(\Ima G(r+i\epsilon)/(2\pi)\). By \eqref{eq:G}, \(\pi^{-1}\Ima G(r+i\epsilon)\dd r\) is the Poisson regularization of \(\sigma_\theta\), and its integral against \(g_\theta\) tends to \(\int g_\theta\dd\sigma_\theta\). The common spectral gap and Proposition~\ref{prop:cauchy} give a uniform bound on the masses. The tested limits are measurable in \(\theta\) by the regularized resolvent formula. Dominated convergence in \(\theta\) now gives \eqref{eq:polar}, including the factor \(1/2\). Complex tests follow by linearity.
+
+\end{proof}
+
+In the signed radial coordinate the line profile of the quadratic measure is \(\tfrac12\sigma_\theta\); polar integration also requires the Jacobian \(|r|\). Reversal of \(n,m\) reflects \(\sigma_\theta\), as follows by taking adjoints in \eqref{eq:res}. Its mass over the full line satisfies
+\begin{equation}\label{eq:payoff}
+ \frac12\,\sigma_\theta(\R)
+   =\ip h{(L_S+R_T)^{-1}h}
+   =\frac14\left.\frac{\dd^2}{\dd u^2}\tau|K+uH|\right|_{u=0}.
+\end{equation}
+A line profile is the measure appearing in the polar disintegration; restricting a two-dimensional Lebesgue density to a null set would require a choice of representative.
+
+\subsection*{An arbitrary pair and the point at the origin}
+We remove the gap explicitly. Chen uses the following elementary block enlargement \cite[Lemma~2.1]{Chen}. For \(\delta>0\) put
+\[
+ A_\delta=\begin{pmatrix}A&\delta\Id\\\delta\Id&0\end{pmatrix},\qquad
+ B_\delta=\begin{pmatrix}B&-i\delta\Id\\i\delta\Id&0\end{pmatrix}.
+\]
+For unit \(u\), the upper off-diagonal entry of \(X_u^\delta\) is the invertible scalar \(c=\delta(u_1-iu_2)\). The inverse of
+\(\left(\begin{smallmatrix}X&c\\\bar c&0\end{smallmatrix}\right)\)
+is \(\left(\begin{smallmatrix}0&\bar c^{-1}\\c^{-1}&-c^{-1}X\bar c^{-1}\end{smallmatrix}\right)\).
+As \(\delta\downarrow0\), the pairs converge in norm to \(A\oplus0,B\oplus0\). By \eqref{eq:formal} and its polynomial growth bound their distributions for the normalized block trace converge to \(D/2\). On any nonnegative test supported off zero the limit is therefore nonnegative. A positive distribution is a Radon measure on its open domain. Write \(\mu\) for the measure representing \(D\) on the punctured plane.
+
+We still owe the identity for ridge functions; they can see points arbitrarily close to the origin. For each \(n\) the measure \((n\cdot p)^2\mu\) on the punctured plane is finite. To check it, take a nonnegative radial smooth cutoff \(\chi\), equal to one on the unit disk, compactly supported and decreasing with radius. The quantities \(|\langle M_n,\chi(\cdot/R)\rangle|\) are bounded uniformly in \(R>0\) by \((2\pi)^{-2}\|\widehat M_n\|_\infty\|\widehat\chi\|_1\). For \(R\geq1\) the difference \(\chi(p/R)-\chi(Rp)\) is supported off zero and increases to one there. The two cutoff bounds and monotone convergence give the claimed finiteness. Extend the finite measure by zero at the origin. Its difference from \(M_n\) is supported at the origin and has bounded Fourier transform. A distribution supported at one point is a finite sum of derivatives of a point mass, so this difference can only be \(c_n\delta_0\).
+
+Along the Fourier axis \(\xi=un\), \eqref{eq:marked} gives exactly the transform of the positive measure
+\begin{equation}\label{eq:one}
+ \int_0^1 s(1-s)\int_\R \lambda^2\,\delta_{s\lambda}
+             \dd\nu_H(\lambda)\dd s ,
+ \qquad \nu_H(S)=\tau(E_H(S)).
+\end{equation}
+It has zero atom at zero. The projection of \((n\cdot p)^2\mu\) has zero atom there as well, since its weight vanishes on the whole transverse axis. Fourier uniqueness now yields \(c_n=0\). To obtain \eqref{eq:tjsm}, divide the projected measure \eqref{eq:one} by the squared coordinate away from zero. Its integral against \(f\) becomes \(\int\int_0^1 (1-s)f(s\lambda)\dd s\,\dd\nu_H(\lambda)/s\). The absolute integral is bounded by \(\int_{-\|H\|}^{\|H\|}|f(t)|\dd t/|t|\). Rescaling treats arbitrary directions. Summing the masses of \(M_{e_1},M_{e_2}\) proves the quadratic mass formula.
+
+Finally, any competing positive measure has finite first and second absolute coordinate moments, by testing \(|t|\) and \(t^2\). Its integral of \(e^{i\xi\cdot p}-1\) equals \eqref{eq:formal} by the ridge identity. Two differentiations give the Fourier transform of \(|p|^2\mu\), which determines \(\mu\) off zero. This completes the proof of Theorem~\ref{thm:tjsm}.
+
+One consequence explains some of the interest in the measure. For every \(p>0\), equation~\eqref{eq:H} gives \(\HH(|\cdot|^p)(t)=|t|^p/[p(p+1)]\). Thus the \(p\)-th absolute tracial moment of every pencil is \(p(p+1)\) times the \(p\)-th moment of the corresponding commutative linear form. The \emph{same} planar measure works for all exponents. This is Heinävaara's simultaneous two-dimensional \(L^p\) representation \cite{Hei}.
+
+\begin{samepage}
+\subsection*{The quadratic form of the Bergman average}
+We can now answer the question following \eqref{eq:Kplus}. The result at the origin gives \(K_+=\widehat{\widetilde\mu}\) on the whole frequency plane. For frequencies \(\xi_k\in\R^2\) and coefficients \(\alpha_k\in\C\), put \(P(p)=\sum_{k=1}^N\alpha_k e^{i\xi_k\cdot p}\). The quadratic form of \(K_+\) is \(\int |P|^2\dd\widetilde\mu\). If the pencil is invertible in every unit direction, \eqref{eq:polar} gives
+\begin{equation}\label{eq:gram}
+ \sum_{j,k=1}^N\overline{\alpha_j}\alpha_k\,K_+(\xi_k-\xi_j)
+ =\frac12\int_0^{2\pi}\!\int_{(0,\infty)}
+   r\,\left|\sum_{k=1}^N\alpha_k e^{ir\,\xi_k\cdot n_\theta}\right|^2
+     \dd\sigma_\theta(r)\dd\theta .
+\end{equation}
+\end{samepage}
+Indeed, apply \eqref{eq:polar} to \(|P|^2\) times nonnegative smooth cutoffs increasing to one on the punctured plane, and use monotone convergence. For an arbitrary pair, take twice the right side for the block enlargements and let \(\delta\downarrow0\). Indeed, \eqref{eq:simplex} and norm convergence give \(K_+^\delta(\xi)\to K_+(\xi)/2\) with the normalized block trace. This also covers angular distributions concentrated on a single ray, as in the first example below.
+
+In the Bergman integral \eqref{eq:simplex}, \(a,b\) divide the radial scale between two spectral endpoints. In \eqref{eq:gram}, \(\theta,r\) specify a line and a point on it. The slope integral \eqref{eq:res} passes between these descriptions. The Pick function supplies the positive measure in the square, while the harmonic mean in \eqref{eq:payoff} computes \(\sigma_\theta(\R)/2\).
+
+\section{Two examples and a comparison}
+
+\subsection*{A scalar pair}
+For \((A,B)=(a\Id,b\Id)\) with \(p_0=(a,b)\ne0\), the answer is explicitly
+\[
+ \mu=\int_0^1 \frac{1-s}{s}\,\delta_{s p_0}\dd s,\qquad
+ \widetilde\mu=|p_0|^2\int_0^1 s(1-s)\,\delta_{s p_0}\dd s.
+\]
+The angular distribution here is singular. Such pairs illustrate what the block limit adds to the invertible-pencil case. If \(p_0=0\), both measures are zero on the punctured plane.
+
+\subsection*{Two Pauli matrices}
+Take the pair from Section~\ref{sec:start}, with trace \(\tr_2(\Id)=1\). For every oriented orthonormal frame the matrices \(H,K\) obey \(H^2=K^2=\Id\), \(HK=-KH\). Hence \(((z-H)K)^2=(z^2-1)\Id\). Formula \eqref{eq:G} becomes
+\[
+ G(z)=\sqrt{z^2-1}-z,\qquad \sqrt{z^2-1}\sim z\quad(z\to i\infty).
+\]
+Taking the imaginary part on the real line gives \(\dd\sigma(r)=\pi^{-1}\sqrt{1-r^2}\,\mathbf1_{\{|r|<1\}}\dd r\); this follows also directly by the Cauchy transform of the semicircle. The profile has no endpoint atoms, since \(G\) is bounded there. Formula \eqref{eq:polar} now gives the planar densities
+\begin{equation}\label{eq:disk}
+ \frac{\dd\widetilde\mu}{\dd p}=\frac{\sqrt{1-|p|^2}}{2\pi},\qquad
+ \frac{\dd\mu}{\dd p}=\frac{\sqrt{1-|p|^2}}{2\pi|p|^2}
+ \quad(0<|p|<1),
+\end{equation}
+and both vanish outside the unit disk. Along a diameter the first density integrates to \(1/4\). Independently \(\tr_2|K+uH|=\sqrt{1+u^2}\), whose second derivative at zero is one. Over the disk its mass is \(\int_0^1 r\sqrt{1-r^2}\dd r=1/3\), also \(\tr_2(A^2+B^2)/6\). The four-corner obstruction of the opening example has become a radial measure filling the disk.
+
+For this pair we can check \(K_+\) from both ends of the argument. Rotate the frequency to \(\xi=(\rho,0)\), where \(\rho=|\xi|\). Rotation preserves the Pauli relations and the sum over the two marks. In \eqref{eq:Kplus} the mark \(A\) commutes with \(X_\xi=\rho A\), giving \(\cos((a+b)\rho)\), and \(B\) anticommutes with it, giving \(\cos((a-b)\rho)\). Averaging over the chord parameter \(q\) gives
+\[
+ K_+(\xi)=\int_0^1 s(1-s)
+       \left(\cos(s\rho)+\frac{\sin(s\rho)}{s\rho}\right)\dd s
+     =\frac{\sin\rho-\rho\cos\rho}{\rho^3}.
+\]
+From the planar side, integrating the density of \(\widetilde\mu\) in \eqref{eq:disk} along vertical chords gives \((1-x^2)/4\) on \((-1,1)\). Its Fourier transform at \(\rho\) is the same expression, with value \(1/3\) at zero.
+
+\subsection*{Where the spectral-pencil formulas meet}
+For matrices and \(z\in\halfplane\), every eigenvalue \(w\) of \((z-H)K^{-1}\) lies off the real axis, since \(z-H-tK\) is invertible for real \(t\). The principal root gives \(\Rea\sqrt{-w^2}=|\Ima w|\). Tracing triangular matrices yields the identity
+\[
+ \Ima G(x+i\eta)=
+ \frac1d\sum_{j=1}^d|\Ima w_j((x+i\eta-H)K^{-1})|-\eta\,\tr_d(|K|^{-1}).
+\]
+Eigenvalues are counted with algebraic multiplicity. Continuity of the roots as a multiset gives a locally bounded continuous boundary value, so Poisson inversion identifies the line-profile density \(\tfrac12\,\dd\sigma/\dd x\) as \(1/(2\pi d)\) times the corresponding absolute-imaginary-part sum at real \(x\). This recovers the transverse quantity in Heinävaara's density calculation after quadratic weighting. There is an exact finite-trace comparison at positive height as well. Write \(\nu_z\) for the Brown measure of \(D_1(z)=(z-H)K^{-1}\). Brown's holomorphic functional calculus gives \(\tau f(D_1(z))=\int f(w)\dd\nu_z(w)\) for \(f\) holomorphic near the spectrum \cite{Brown}. Taking \(f(w)=i\sqrt{-w^2}\), which is holomorphic off the real axis, yields
+\[
+ \Ima G(x+i\eta)
+ =\int_{\C}|\Ima w|\dd\nu_{x+i\eta}(w)-\eta\,\tau(|K|^{-1}).
+\]
+The left side is the Poisson integral of the line profile, with the normalization in \eqref{eq:G}. Chen's real-axis formula identifies the density using the Brown measure of the real transverse pencil under the invertible-pencil hypothesis \cite[Lemma~3.3]{Chen}. The positive-height identity follows here after the measure has been constructed.
+
+There is also a close precedent for using a Pick function here. Dinh, Le and Vuong select one half-plane of a matrix pencil in their proof about spectral pinching \cite{DLV}; Păunescu, Rădulescu and Thom use holomorphic spectral selection and a Lyapunov identity for a finite-trace Cauchy transform \cite[Sec.~3]{PRT}. In matrices the principal square root in \eqref{eq:F} makes the same choice of signs. The perspective explains what that selection measures in the original self-adjoint data. The Taylor remainder of the square-root trace integrates the resolvent weights of the chords of \(H+vK\) over \(v\). Its imaginary part gives the Poisson extension of the resulting measure along the physical line. Integrating over position leaves only the transitions through which \(H\) connects the two sign subspaces of \(K\). Each contributes its squared amplitude divided by the length of its chord.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{AD} W. N. Anderson, Jr. and R. J. Duffin,
+\href{https://doi.org/10.1016/0022-247X(69)90200-5}{Series and parallel addition of matrices},
+\emph{J. Math. Anal. Appl.} \textbf{26} (1969), 576--594.
+\bibitem{Brown} L. G. Brown, Lidskii's theorem in the type II case,
+in \emph{Geometric Methods in Operator Algebras (Kyoto, 1983)},
+Pitman Research Notes in Mathematics Series, vol.~123, Longman, 1986, 1--35.
+\bibitem{Chen} S. Chen,
+\href{https://hexagonmath.org/2611.01228v1}{Tracial joint spectral measures in finite von Neumann algebras and Hanner inequalities in noncommutative \(L_p\)},
+Hexagon preprint 2611.01228v1, November 28, 2026.
+\bibitem{DK} Yu. L. Daleckiĭ and S. G. Kreĭn,
+\href{https://doi.org/10.1090/trans2/047/01}{Integration and differentiation of functions of Hermitian operators and applications to the theory of perturbations},
+\emph{Amer. Math. Soc. Transl.} (2) \textbf{47} (1965), 1--30.
+\bibitem{deBoor} C. de Boor,
+\href{https://arxiv.org/abs/math/0502036}{Divided differences},
+\emph{Surv. Approx. Theory} \textbf{1} (2005), 46--69.
+\bibitem{DLV} T. H. Dinh, C. T. Le and T. D. Vuong,
+\href{https://arxiv.org/abs/2610.31851}{Positive planar measures for spectral pinching and the corrected BMV conjecture},
+arXiv:2610.31851 (2026).
+\bibitem{Effros} E. G. Effros,
+\href{https://doi.org/10.1073/pnas.0807965106}{A matrix convexity approach to some celebrated quantum inequalities},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{106} (2009), 1006--1008.
+\bibitem{EpsteinCT} C. L. Epstein,
+\href{https://doi.org/10.1137/9780898717792}{\emph{Introduction to the Mathematics of Medical Imaging}},
+2nd ed., SIAM, Philadelphia, 2008.
+\bibitem{Epstein} H. Epstein,
+\href{https://doi.org/10.1007/BF01646492}{Remarks on two theorems of E. Lieb},
+\emph{Comm. Math. Phys.} \textbf{31} (1973), 317--325.
+\bibitem{Hei} O. Heinävaara,
+\href{https://doi.org/10.1007/s00222-024-01309-6}{Tracial joint spectral measures},
+\emph{Invent. Math.} \textbf{239} (2025), 505--526. Preprint \href{https://arxiv.org/abs/2310.03227}{arXiv:2310.03227} (2023).
+\bibitem{KA} F. Kubo and T. Ando,
+\href{https://doi.org/10.1007/BF01371042}{Means of positive linear operators},
+\emph{Math. Ann.} \textbf{246} (1980), 205--224.
+\bibitem{Loewner} K. Löwner,
+\href{https://doi.org/10.1007/BF01170633}{Über monotone Matrixfunktionen},
+\emph{Math. Z.} \textbf{38} (1934), 177--216.
+\bibitem{PRT} L. Păunescu, F. Rădulescu and A. Thom,
+\href{https://arxiv.org/abs/2611.23122}{The Bessis--Moussa--Villani conjecture in finite von Neumann algebras},
+arXiv:2611.23122 (2026).
+\bibitem{PW} W. Pusz and S. L. Woronowicz,
+\href{https://doi.org/10.1016/0034-4877(75)90061-0}{Functional calculus for sesquilinear forms and the purification map},
+\emph{Rep. Math. Phys.} \textbf{8} (1975), 159--170.
+\bibitem{Schmuedgen} K. Schmüdgen,
+\href{https://doi.org/10.1007/978-94-007-4753-1}{\emph{Unbounded Self-adjoint Operators on Hilbert Space}},
+Graduate Texts in Mathematics, vol.~265, Springer, Dordrecht, 2012.
+\bibitem{Simon} B. Simon,
+\href{https://doi.org/10.1007/978-3-030-22422-6}{\emph{Loewner's Theorem on Monotone Matrix Functions}},
+Grundlehren der mathematischen Wissenschaften, vol.~354, Springer, Cham, 2019.
+\bibitem{Sinclair} T. Sinclair,
+\emph{The smoothed tracial joint spectral kernel: normalized shuffle calculus, reflection, and the real coefficient geometry}, working manuscript, Sections~1.2 and~8.
+\bibitem{Zhu} K. Zhu, \emph{Spaces of Holomorphic Functions in the Unit Ball},
+Graduate Texts in Mathematics, vol.~226, Springer, New York, 2005.
+\end{thebibliography}
+\end{document}
+
