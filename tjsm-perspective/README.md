@@ -19,7 +19,7 @@ $$
 (\mathcal H f)(x)=\int_0^1 \frac{1-s}{s}f(sx)\,ds.
 $$
 
-Here ${tr}_d$ is the normalized trace, and admissibility means $f(0)=0$ and $|f(t)|/|t|$ is locally integrable. The theorem also computes the quadratic mass $\int |p|^2\,d\mu(p)=\operatorname{tr}_d(A^2+B^2)/6$.
+Here ${tr}_d$ is the normalized trace, and admissibility means $f(0)=0$ and $|f(t)|/|t|$ is locally integrable. The theorem also computes the quadratic mass $\int |p|^2\,d\mu(p)={tr}_d(A^2+B^2)/6$.
 
 The formalization follows the paper’s construction of positivity from spectral chords:
 
