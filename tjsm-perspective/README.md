@@ -14,7 +14,7 @@ The main theorem is `TJSM.matrixTJSM_of_classical` in `TJSM/RidgeRecovery.lean`.
 
 $$
 \int_{\mathbb R^2} f(u\cdot p)\,d\mu(p)
-= {tr}_d\!\left((\mathcal H f)(u_1 A+u_2 B)\right),
+= {tr}_d \left((\mathcal H f)(u_1 A+u_2 B)\right),
 \qquad
 (\mathcal H f)(x)=\int_0^1 \frac{1-s}{s}f(sx)\,ds.
 $$
